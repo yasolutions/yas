@@ -21,9 +21,33 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
+    
+    // Create WhatsApp message with form data
+    const message = `Hi! I'm reaching out through your website contact form.
+
+Name: ${formData.name}
+${formData.companyName ? `Company: ${formData.companyName}` : ''}
+Email: ${formData.email}
+${formData.phone ? `Phone: ${formData.phone}` : ''}
+Subject: ${formData.subject}
+
+Message:
+${formData.message}
+
+Please get back to me when convenient. Thank you!`;
+
+    const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    
+    // Reset form
+    setFormData({
+      name: '',
+      companyName: '',
+      email: '',
+      phone: '',
+      subject: '',
+      message: ''
+    });
   };
 
   return (
@@ -94,7 +118,7 @@ export default function Contact() {
 
             {/* Why Choose Us */}
             <div className="mt-12">
-              <h4 className="text-xl font-bold text-gray-900 mb-6">Why Choose Your Account Solutions?</h4>
+              <h4 className="text-xl font-bold text-gray-900 mb-6">Why Choose YAS?</h4>
               <ul className="space-y-3">
                 <li className="flex items-start">
                   <span className="gold-text mr-2 mt-0.5">✓</span>

@@ -137,7 +137,7 @@ export default function Services() {
               Why Choose YAS?
             </h3>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              By partnering with us, you avoid the cost and complexity of managing an in-house finance team.
+              By partnering with me, you avoid the cost and complexity of managing an in-house finance team.
             </p>
           </div>
 

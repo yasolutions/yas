@@ -44,7 +44,7 @@ export default function Navigation() {
               height={40}
               className="mr-3"
             />
-            <h1 className="text-2xl font-bold gold-text">Your Account Solutions</h1>
+            <h1 className="sm:text-3xl text-sm font-bold gold-text">Your Account Solutions</h1>
           </div>
 
           {/* Desktop Navigation */}
@@ -65,7 +65,11 @@ export default function Navigation() {
           {/* CTA Button */}
           <div className="hidden md:block">
             <button
-              onClick={() => smoothScrollTo('contact')}
+              onClick={() => {
+                const message = `Hi! I'm interested in your accounting and payroll services. Could you provide more information about getting started?`;
+                const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+              }}
               className="gold-gradient text-white px-6 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
             >
               Get Started
@@ -101,7 +105,12 @@ export default function Navigation() {
               </button>
             ))}
             <button
-              onClick={() => smoothScrollTo('contact')}
+              onClick={() => {
+                const message = `Hi! I'm interested in your accounting and payroll services. Could you provide more information about getting started?`;
+                const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                setIsMenuOpen(false);
+              }}
               className="block mx-3 my-2 gold-gradient text-white px-4 py-2 rounded-lg text-sm font-medium text-center w-auto"
             >
               Get Started

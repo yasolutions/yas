@@ -1,3 +1,5 @@
+'use client';
+
 export default function Hero() {
   return (
     <section id="home" className="bg-gradient-to-br from-slate-50 via-white to-yellow-50 py-20 lg:py-28">
@@ -11,7 +13,7 @@ export default function Hero() {
           
           {/* Subheading */}
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-            At YAS, I provide high-quality accounting and payroll services so you can focus on what matters most — growing your business.
+            At YAS, I provide high-quality accounting and payroll services so you can focus on what matters most — Growing your business
           </p>
           
           {/* Description */}
@@ -32,12 +34,16 @@ export default function Hero() {
             >
               View Our Packages
             </a>
-            <a
-              href="#contact"
+            <button
+              onClick={() => {
+                const message = `Hi! I'm interested in a free consultation for your accounting and payroll services. Could we schedule a time to discuss my business needs?`;
+                const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+              }}
               className="border-2 gold-border gold-text px-8 py-4 rounded-lg text-lg font-semibold hover:bg-yellow-50 transition-colors"
             >
               Get Free Consultation
-            </a>
+            </button>
           </div>
         </div>
       </div>

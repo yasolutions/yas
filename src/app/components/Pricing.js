@@ -1,3 +1,5 @@
+'use client';
+
 export default function Pricing() {
   const bookkeepingPlans = [
     {
@@ -44,6 +46,11 @@ export default function Pricing() {
       popular: false
     }
   ];
+
+  const yearlyPackage = {
+    name: "Yearly Bookkeeping Package",
+    description: "Pricing tailored to your transaction volume. Get in touch for your personalised quotation."
+  };
 
   const payrollPackage = {
     name: "Payroll Package",
@@ -116,6 +123,11 @@ export default function Pricing() {
                   </ul>
                   
                   <button
+                    onClick={() => {
+                      const message = `Hi! I'm interested in the ${plan.name} package (${plan.price}${plan.period}). Could you provide more details about this plan?`;
+                      const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                      window.open(whatsappUrl, '_blank');
+                    }}
                     className={`w-full py-3 px-6 rounded-lg font-semibold transition-colors ${
                       plan.popular
                         ? 'gold-gradient text-white hover:opacity-90'
@@ -127,6 +139,38 @@ export default function Pricing() {
                 </div>
               </div>
             ))}
+          </div>
+          
+          {/* Note for Monthly Packages */}
+          <div className="text-center mt-8 mb-12">
+            <p className="text-sm text-gray-600 italic">
+              <span className="text-yellow-600">*</span>Only available with a minimum 12-month package subscription
+            </p>
+          </div>
+        </div>
+
+        {/* Yearly Bookkeeping Package */}
+        <div className="mb-16">
+          <div className="bg-gradient-to-br from-yellow-50 to-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12 max-w-3xl mx-auto text-center">
+            <div className="mb-6">
+              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                {yearlyPackage.name}
+              </h3>
+              <p className="text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto">
+                {yearlyPackage.description}
+              </p>
+            </div>
+            
+            <button 
+              onClick={() => {
+                const message = `Hi! I'm interested in the ${yearlyPackage.name}. ${yearlyPackage.description} Please provide me with a personalised quotation.`;
+                const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+              }}
+              className="gold-gradient text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity shadow-lg"
+            >
+              Get Personalised Quote
+            </button>
           </div>
         </div>
 
@@ -154,7 +198,14 @@ export default function Pricing() {
               ))}
             </ul>
             
-            <button className="gold-gradient text-white py-3 px-8 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+            <button 
+              onClick={() => {
+                const message = `Hi! I'm interested in the ${payrollPackage.name} (${payrollPackage.basePrice}${payrollPackage.period} for ${payrollPackage.baseEmployees}). Could you provide more details about this service?`;
+                const whatsappUrl = `https://wa.me/6583748584?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+              }}
+              className="gold-gradient text-white py-3 px-8 rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            >
               Get Started
             </button>
           </div>
